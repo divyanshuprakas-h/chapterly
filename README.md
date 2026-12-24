@@ -2,9 +2,9 @@
 
 Ask questions about a PDF, open the supporting page and turn answers into flashcards.
 
-[Watch the 46-second walkthrough](demo.mp4) · [Try the sample chapter](Sound.pdf)
+[Watch the 53-second screen recording](demo.mp4) · [Try the sample chapter](Sound.pdf)
 
-The silent walkthrough uses real local search results, an annotated crop of page 8 and the app’s card renderer. The other screens illustrate the workflow.
+The recording shows Chapterly answering two questions, opening a source passage, enlarging a diagram and reviewing flashcards.
 
 ## Start locally
 
