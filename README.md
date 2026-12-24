@@ -47,3 +47,7 @@ Use only with trusted files on localhost. Each import persists its PDF, text and
 ## Credits
 
 Built from the existing RAG-TUTOR workspace, including its Sound chapter and diagram assets. The chapter is from NCERT Science. [Apishrana/ai-tutor](https://github.com/Apishrana/ai-tutor) informed the sample and source inspection workflow. Check redistribution rights for the bundled textbook and illustrations before publishing.
+
+## Vercel
+
+The hosted entry point uses stateless chapter search. Uploaded PDFs (4 MB, 150 pages maximum) are processed in temporary storage. The browser sends the extracted passages with each question. Only the sample includes diagrams online. Run locally for Ollama and image extraction on custom uploads.

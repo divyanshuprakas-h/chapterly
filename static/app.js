@@ -20,11 +20,14 @@ async function request(url, options, message){
   }
 }
 async function openPDF(file){
+  if(file && file.size>4000000 && document.querySelector("#welcome small").textContent.includes("4 MB")){el("status").textContent="Choose a PDF up to 4 MB.";return}
   const body=new FormData()
   if(file) body.append('file',file)
   const data=await request(file?'/upload':'/sample',{body},'Reading and indexing your PDF…')
   if(!data) return
+  if(topic?.pdfUrl) URL.revokeObjectURL(topic.pdfUrl)
   topic=data
+  if(file) topic.pdfUrl=URL.createObjectURL(file)
   deck=[]
   el('review').textContent='Cards (0)'
   el('title').textContent=file?.name || 'Sound.pdf'
@@ -52,14 +55,14 @@ el('sample').onclick=()=>openPDF()
 el('change').onclick=()=>{
   el('welcome').hidden=false
   el('desk').hidden=el('change').hidden=true
-  el('mode').textContent='Private study space'
+  el('mode').textContent='Study space'
   el('status').textContent=el('question').value=''
 }
 el('close').onclick=()=>document.querySelector('dialog').close()
 async function ask(question){
   if(question.length<2 || el('change').disabled) return
   const data=await request('/chat',{headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({question,topicId:topic.topicId})},'Searching your chapter…')
+    body:JSON.stringify({question,topicId:topic.topicId,passages:topic.passages})},'Searching your chapter…')
   if(!data) return
   el('start').hidden=true
   el('question').value=''
@@ -76,7 +79,7 @@ async function ask(question){
   for(const source of data.sources){
     const details=make('details','')
     const link=Object.assign(make('a','Open original page ↗'),{
-      href:'/chapter/'+topic.topicId+'#page='+source.pages[0],target:'_blank',rel:'noopener'})
+      href:(topic.pdfUrl || '/chapter/'+topic.topicId)+'#page='+source.pages[0],target:'_blank',rel:'noopener'})
     details.append(make('summary','Source · Page '+source.pages.join('–')),make('blockquote',source.text),link)
     article.append(details)
   }
