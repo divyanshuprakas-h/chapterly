@@ -9,3 +9,4 @@ MIN_SIM = float(os.getenv("MIN_SIM", "0.64"))  # calibrated on Sound.pdf (in>=0.
 IMG_MIN_SIM = float(os.getenv("IMG_MIN_SIM", "0.69"))  # calibrated via golden set
 MAX_PDF_MB = int(os.getenv("MAX_PDF_MB", "20"))
 DATA_DIR = os.getenv("DATA_DIR", "data")
+USE_OLLAMA = os.getenv("USE_OLLAMA", "0") == "1"

@@ -42,11 +42,11 @@ def answer(query: str, chunks: list[dict], vectors: np.ndarray) -> dict:
     text = llm.chat(SYSTEM, user)
     return {
         "answer": text,
-        "grounded": True,
+        "grounded": "couldn't find" not in text.lower(),
         "top_score": best,
         "hits": hits,
         "sources": [
-            {"chunk": chunks[i]["id"], "pages": chunks[i]["pages"], "score": round(s, 3)}
-            for i, s in hits
+            {"text": chunks[i]["text"], "chunk": chunks[i]["id"], "pages": chunks[i]["pages"], "score": round(s, 3)}
+            for i, s in hits if s >= C.MIN_SIM * 0.8
         ],
     }

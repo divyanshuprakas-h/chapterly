@@ -17,7 +17,7 @@ def chunk_pages(pages: list[dict], target_words: int = 140, overlap_words: int =
 
     def flush():
         nonlocal buf, buf_pages
-        if not buf:
+        if not buf or not buf_pages:
             return
         text = " ".join(buf).strip()
         if _words(text) >= 15:
@@ -39,6 +39,8 @@ def chunk_pages(pages: list[dict], target_words: int = 140, overlap_words: int =
         buf, buf_pages = tail, set()
 
     for p in pages:
+        flush()
+        buf, buf_pages = [], set()
         # join hard-wrapped lines into paragraphs, but keep headings on their own
         lines, para = p["text"].split("\n"), []
         units = []

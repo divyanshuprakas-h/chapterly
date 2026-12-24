@@ -1,0 +1,40 @@
+*{box-sizing:border-box}
+:root{--ink:#182d29;--green:#146754;--lime:#d8f692;--line:#d9dfd6}
+body{margin:0;background:#f6f7ef;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header,.bar,nav,form,strong{display:flex;align-items:center;gap:12px}
+header{padding:18px 6%;border-bottom:1px solid var(--line)}
+strong{font-size:25px;letter-spacing:-1px;margin-right:auto}
+i{background:var(--lime);font:32px/42px Arial;width:42px;text-align:center;border-radius:14px}
+header span,small{font-size:14px;color:#536962}
+main{width:min(920px,91%);margin:40px auto}
+#welcome{text-align:center;padding:10vh 0;background:radial-gradient(ellipse closest-side,#e1f2cf,transparent)}
+.eyebrow{font-size:12px;font-weight:bold;letter-spacing:3px;color:var(--green)}
+h1{font:normal clamp(42px,7vw,84px)/1.03 Georgia;letter-spacing:-.05em;margin:22px 0}
+em{color:var(--green)}
+#welcome p{max-width:450px;margin:24px auto 32px;font-size:19px}
+small{display:block;margin-top:6px}
+button,a{color:var(--green);cursor:pointer;font:600 15px/1.4 inherit}
+button{border:1px solid var(--line);border-radius:24px;font:600 15px/1.4 Arial;background:white;padding:11px 19px}
+button:hover,.active{background:var(--lime);color:var(--ink)}
+button:disabled{opacity:.55;cursor:wait}
+.primary{background:var(--green);color:white}
+#welcome button,#ideas button{margin:5px}
+.bar{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:22px;flex-wrap:wrap}
+h2{margin:0;overflow-wrap:anywhere;letter-spacing:-.5px}
+#start{padding:10vh 0;text-align:center}
+#ideas{display:grid;justify-content:center;margin-top:18px}
+form{position:sticky;bottom:16px;background:white;border:1px solid var(--line);padding:10px;border-radius:32px;box-shadow:0 8px 32px #14291812;margin-top:26px}
+#question{flex:1;min-width:0;background:transparent;border:none;padding:9px 14px;font-size:17px}
+article{background:white;padding:26px;border:1px solid var(--line);border-radius:24px;margin:22px 0;overflow-wrap:anywhere}
+article p{font:23px/1.5 Georgia}
+article img{width:100%;max-height:310px;object-fit:contain;cursor:zoom-in}
+summary{cursor:pointer;font-weight:600;color:var(--green);padding:10px 0}
+details{border-top:1px solid var(--line);margin:16px 0}
+blockquote{margin:12px 0;background:#f4f7ef;padding:18px;border-radius:14px}
+#cards{text-align:center;margin-top:24px}
+#cards svg{display:block;width:100%;margin-bottom:18px}
+#cards button{margin:4px}
+dialog{border:none;border-radius:18px;max-width:94vw}
+dialog img{display:block;max-width:86vw;max-height:75vh}
+#status{text-align:center}
+@media(max-width:580px){header span{display:none}article{padding:16px}main{margin:20px auto}button{padding:10px 14px}#welcome{padding:6vh 0}article p{font-size:20px}}
